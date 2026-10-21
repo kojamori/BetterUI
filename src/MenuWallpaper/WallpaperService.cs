@@ -76,6 +76,8 @@ namespace MenuWallpaper
                 catch { }
                 runner = null;
             }
+        
+            try { GameMusicControl.SyncWithWallpaperSound(); } catch { }
         }
         private static void DestroyView()
         {
@@ -626,6 +628,36 @@ namespace MenuWallpaper
             catch { }
         }
 
+        public static bool HasActiveVideoWallpaper()
+        {
+            try
+            {
+                return view != null && view && view.IsVideoPlaying();
+            }
+            catch { return false; }
+        }
+
+        /// <summary>True when a video wallpaper is loaded (playing or preparing).</summary>
+        public static bool ShouldMuteGameMusic()
+        {
+            try
+            {
+                if (view == null || !view) return false;
+                return view.IsVideoWallpaper();
+            }
+            catch { return false; }
+        }
+
+        public static void ResumeWallpaper()
+        {
+            try
+            {
+                if (view != null && view)
+                    view.ResumePlayback();
+            }
+            catch { }
+        }
+
         public static void ApplyVideoAudio()
         {
             try
@@ -634,6 +666,7 @@ namespace MenuWallpaper
                     view.ApplyVideoAudio();
             }
             catch { }
+            try { GameMusicControl.SyncWithWallpaperSound(); } catch { }
         }
 
         internal static void Toast(string message)

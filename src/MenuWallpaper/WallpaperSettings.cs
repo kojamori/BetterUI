@@ -24,7 +24,8 @@ namespace MenuWallpaper
         public static bool ShowResetButton = true;
 
         public static bool VideoSound = false;
-        public static float VideoVolume = 0.5f;
+        public static float VideoVolume = 1f;
+        public static bool ResumeOnFocus = true;
 
         public static bool CopyFiles = true;
         public static int MaxCopyMB = 2048;
@@ -53,6 +54,7 @@ namespace MenuWallpaper
                         case "showresetbutton": ShowResetButton = ParseBool(val, ShowResetButton); break;
                         case "videosound": VideoSound = ParseBool(val, VideoSound); break;
                         case "videovolume": VideoVolume = Mathf.Clamp01(ParseFloat(val, VideoVolume)); break;
+                        case "resumeonfocus": ResumeOnFocus = ParseBool(val, ResumeOnFocus); break;
                         case "copyfiles": CopyFiles = ParseBool(val, CopyFiles); break;
                         case "maxcopymb": MaxCopyMB = Math.Max(1, ParseInt(val, MaxCopyMB)); break;
                     }
@@ -73,7 +75,7 @@ namespace MenuWallpaper
                 var lines = new System.Collections.Generic.List<string>();
                 var skip = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase)
                 {
-                    "cover", "videosound", "videovolume", "showresetbutton", "copyfiles", "maxcopymb"
+                    "cover", "videosound", "videovolume", "resumeonfocus", "showresetbutton", "copyfiles", "maxcopymb"
                 };
                 if (File.Exists(path))
                 {
@@ -100,6 +102,7 @@ namespace MenuWallpaper
                 lines.Add("ShowResetButton=" + (ShowResetButton ? "true" : "false"));
                 lines.Add("VideoSound=" + (VideoSound ? "true" : "false"));
                 lines.Add("VideoVolume=" + VideoVolume.ToString(CultureInfo.InvariantCulture));
+                lines.Add("ResumeOnFocus=" + (ResumeOnFocus ? "true" : "false"));
                 lines.Add("CopyFiles=" + (CopyFiles ? "true" : "false"));
                 lines.Add("MaxCopyMB=" + MaxCopyMB);
                 File.WriteAllLines(path, lines.ToArray(), new UTF8Encoding(false));

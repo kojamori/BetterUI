@@ -24,6 +24,8 @@ namespace MenuWallpaper
         private GameObject videoObject;
         private VideoPlayer video;
         private bool videoPrepared;
+        private bool _pausedByFocus;
+        private double _pauseTime;
 
         private bool waitingForFirstFrame;
 
@@ -38,7 +40,84 @@ namespace MenuWallpaper
             image.enabled = false;
         }
 
+        public bool IsVideoPlaying()
+        {
+            try { return video != null && video.isPlaying; }
+            catch { return false; }
+        }
+
+        public bool IsVideoWallpaper()
+        {
+            try { return video != null || videoObject != null; }
+            catch { return false; }
+        }
+
+        /// <summary>Continue from the last frame after alt-tab (no reload from 0).</summary>
+        public void ResumePlayback()
+        {
+            try
+            {
+                if (video == null) return;
+                if (video.isPlaying)
+                {
+                    _pausedByFocus = false;
+                    return;
+                }
+                if (!videoPrepared)
+                {
+                    string path = CurrentPath;
+                    if (string.IsNullOrEmpty(path)) return;
+                    string error;
+                    Play(path, out error);
+                    return;
+                }
+
+                ApplyVideoAudio();
+                // seek back to where we paused
+                try
+                {
+                    if (_pauseTime > 0.05 && video.canSetTime)
+                        video.time = _pauseTime;
+                }
+                catch { }
+                video.Play();
+                _pausedByFocus = false;
+                try { GameMusicControl.ForceMute(); } catch { }
+                try { GameMusicControl.SyncWithWallpaperSound(); } catch { }
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[MenuWallpaper] ResumePlayback: " + e.Message);
+            }
+        }
+
+        private void OnApplicationFocus(bool focus)
+        {
+            if (!WallpaperConfig.ResumeOnFocus) return;
+            try
+            {
+                if (!focus)
+                {
+                    // leaving the game window — remember position, pause
+                    if (video != null && videoPrepared && video.isPlaying)
+                    {
+                        try { _pauseTime = video.time; } catch { _pauseTime = 0; }
+                        try { video.Pause(); } catch { }
+                        _pausedByFocus = true;
+                    }
+                }
+                else
+                {
+                    // back to the game — continue from saved time
+                    if (_pausedByFocus || (video != null && videoPrepared && !video.isPlaying))
+                        ResumePlayback();
+                }
+            }
+            catch { }
+        }
+
         public void ApplyVideoAudio()
+
         {
             if (video == null) return;
             try
@@ -57,10 +136,13 @@ namespace MenuWallpaper
                     }
                     if (video.audioTrackCount > 0)
                     {
+                        float vol = Mathf.Clamp01(WallpaperConfig.VideoVolume);
                         video.EnableAudioTrack(0, true);
-                        video.SetDirectAudioMute(0, false);
-                        video.SetDirectAudioVolume(0, WallpaperConfig.VideoVolume);
+                        // volume first, then unmute — avoids a full-volume blip
+                        video.SetDirectAudioVolume(0, vol);
+                        video.SetDirectAudioMute(0, vol <= 0.001f);
                     }
+                    try { GameMusicControl.ForceMute(); } catch { }
                 }
                 else
                 {
@@ -75,6 +157,7 @@ namespace MenuWallpaper
             {
                 Debug.LogWarning("[MenuWallpaper] ApplyVideoAudio: " + e.Message);
             }
+            try { GameMusicControl.SyncWithWallpaperSound(); } catch { }
         }
 
         public void RefreshFit()
@@ -251,11 +334,35 @@ namespace MenuWallpaper
         private void OnVideoPrepared(VideoPlayer vp)
         {
             if (vp != video) return;
-            if (WallpaperConfig.VideoSound && vp.audioTrackCount > 0)
-                vp.SetDirectAudioVolume(0, WallpaperConfig.VideoVolume);
             videoPrepared = true;
             vp.isLooping = true;
+
+            // Set volume WHILE still muted so the first audible sample is already at the chosen level
+            if (vp.audioTrackCount > 0)
+            {
+                try
+                {
+                    vp.EnableAudioTrack(0, true);
+                    float vol = WallpaperConfig.VideoSound
+                        ? Mathf.Clamp01(WallpaperConfig.VideoVolume)
+                        : 0f;
+                    vp.SetDirectAudioVolume(0, vol);
+                    vp.SetDirectAudioMute(0, !WallpaperConfig.VideoSound || vol <= 0.001f);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning("[MenuWallpaper] pre-play audio: " + e.Message);
+                }
+            }
+
+            // Mute game music before the first frame of wallpaper audio
+            if (WallpaperConfig.VideoSound)
+            {
+                try { GameMusicControl.ForceMute(); } catch { }
+            }
+
             vp.Play();
+            try { GameMusicControl.SyncWithWallpaperSound(); } catch { }
         }
 
         private void OnVideoError(VideoPlayer vp, string message)
@@ -322,6 +429,8 @@ namespace MenuWallpaper
 
         private void Update()
         {
+            try { GameMusicControl.Tick(); } catch { }
+
             if (pump != null)
             {
                 if (pump.Error != null)
@@ -356,7 +465,8 @@ namespace MenuWallpaper
             if (video != null && videoPrepared)
             {
                 // MP4 only: if playback stopped at the end, force restart (some clips ignore isLooping)
-                if (!waitingForFirstFrame && !video.isPlaying)
+                // Skip when we paused on purpose (alt-tab) — resume from saved time instead
+                if (!waitingForFirstFrame && !video.isPlaying && !_pausedByFocus)
                     RestartVideo(video);
 
                 Texture vt = video.texture;
