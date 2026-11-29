@@ -1,11 +1,10 @@
-// This file is code contributed by Luna Tomato
-// Copyright (c) 2026 Luna Tomato
-// Licensed under the MIT License
-
+// SPDX-FileCopyrightText: 2026 Luna Tomato
+// SPDX-License-Identifier: MIT
 
 using System;
 using System.Collections.Generic;
 using System.Text;
+using BetterUI.MenuWallpaper.Utils;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -13,7 +12,8 @@ using GameButton = SFS.UI.Button;
 using GameButtonPC = SFS.UI.ButtonPC;
 using HomeManager = SFS.UI.HomeManager;
 
-namespace MenuWallpaper
+// ReSharper disable once CheckNamespace
+namespace BetterUI.MenuWallpaper
 {
     // Keeps cloned menu button labels from being overwritten
     public sealed class WallpaperButtonLabel : MonoBehaviour

@@ -1,7 +1,7 @@
 ﻿using JetBrains.Annotations;
 using SFS.WorldBase;
 
-namespace BetterUI.Utils;
+namespace BetterUI.ModMenu.Utils;
 
 [UsedImplicitly]
 public class CustomSolarSystemSettings : SolarSystemSettings 

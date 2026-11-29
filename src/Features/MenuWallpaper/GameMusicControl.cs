@@ -1,9 +1,13 @@
+// SPDX-FileCopyrightText: 2026 Luna Tomato
+// SPDX-License-Identifier: MIT
+
 using System;
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 
-namespace MenuWallpaper
+// ReSharper disable once CheckNamespace
+namespace BetterUI.MenuWallpaper
 {
     /// <summary>
     /// Mutes only game music based on Assembly-CSharp layout:

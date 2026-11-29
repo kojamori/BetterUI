@@ -4,9 +4,8 @@ using JetBrains.Annotations;
 using ModLoader.UI;
 using UnityEngine;
 using static BetterUI.Settings.Settings;
-using static BetterUI.UI.BetterModMenu;
 
-namespace BetterUI.Patches;
+namespace BetterUI.ModMenu.Patches;
 
 // The purpose of this patch is to not display mods in the mod menu that are filtered out by the settings.
 
@@ -77,6 +76,6 @@ public static class ModsMenuOnOpenPatch
     // ReSharper disable once InconsistentNaming
     public static void Postfix(ModsMenu __instance)
     {
-        InjectUI(__instance);
+        FilterBar.InjectUI(__instance);
     }
 }

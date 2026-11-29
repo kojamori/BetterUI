@@ -1,4 +1,4 @@
-﻿<!-- SFS Code Mod Template v1.3.0 -->
+﻿<!-- Made using SFS Code Mod Template v1.4.3 (SMG Branch) -->
 
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
@@ -124,6 +124,11 @@
         <!-- Mod References -->
         <Reference Include="UITools" Condition="Exists('$(ModsFolder)/UITools')">
             <HintPath>$(ModsFolder)/UITools/UITools.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+
+        <Reference Include="BetterKeybinds" Condition="Exists('$(ModsFolder)/BetterKeybinds')">
+            <HintPath>$(ModsFolder)/BetterKeybinds/BetterKeybinds.dll</HintPath>
             <Private>false</Private>
         </Reference>
     </ItemGroup>

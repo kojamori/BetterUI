@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Luna Tomato
+// SPDX-License-Identifier: MIT
+
 using System;
 using System.IO;
 using System.Reflection;
@@ -6,7 +9,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using ModGuiType = SFS.UI.ModGUI.Type;
 
-namespace MenuWallpaper
+namespace BetterUI.MenuWallpaper
 {
     internal static class WallpaperSettingsMenu
     {

@@ -5,9 +5,9 @@ using SFS;
 using SFS.Input;
 using SFS.UI;
 using UnityEngine;
-using static BetterUI.Utils.ModsListHelper;
+using static BetterUI.ModMenu.Utils.ModsListHelper;
 
-namespace BetterUI.UI;
+namespace BetterUI.ModMenu;
 
 public static class LoadSceneConfirmation
 {

@@ -7,9 +7,9 @@ using ModLoader.UI;
 using SFS.Parts;
 using SFS.UI;
 using SFS.Variables;
-using static BetterUI.Utils.ModsListHelper;
+using static BetterUI.ModMenu.Utils.ModsListHelper;
 
-namespace BetterUI.UI;
+namespace BetterUI.ModMenu;
 
 public static class ModLoadNotification
 {

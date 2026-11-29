@@ -1,9 +1,8 @@
-﻿using BetterUI.UI;
-using HarmonyLib;
+﻿using HarmonyLib;
 using JetBrains.Annotations;
 using SFS;
 
-namespace BetterUI.Patches;
+namespace BetterUI.ModMenu.Patches;
 
 // The purpose of this patch is to hook into the scene loading process and display a confirmation dialog before loading a new scene.
 // Used by the Better Mod Menu mainly before the user goes from home scene to the build or world scene.
