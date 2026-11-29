@@ -1,15 +1,17 @@
 // This file is code contributed by Luna Tomato
 // Copyright (c) 2026 Luna Tomato
 // Licensed under the MIT License
-
+// SPDX-FileCopyrightText: 2026 Luna Tomato
+// SPDX-License-Identifier: MIT
 
 using System;
 using System.IO;
+using BetterUI.MenuWallpaper.Utils;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
 
-namespace MenuWallpaper
+namespace BetterUI.MenuWallpaper
 {
     // Menu background: still image, GIF, or looping video
     public sealed class WallpaperView : MonoBehaviour
@@ -258,7 +260,7 @@ namespace MenuWallpaper
         private void PlayGif(string path)
         {
             byte[] bytes = File.ReadAllBytes(path);
-            var decoder = new GifDecoder(bytes);
+            Utils.GifDecoder decoder = new(bytes);
             int w = decoder.Width, h = decoder.Height;
 
             Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false);

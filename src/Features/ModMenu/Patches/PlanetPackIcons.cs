@@ -5,11 +5,11 @@ using SFS.Parsers.Json;
 using SFS.Parts;
 using SFS.WorldBase;
 using System;
-using BetterUI.Utils;
+using BetterUI.ModMenu.Utils;
 using JetBrains.Annotations;
 using UnityEngine;
 
-namespace BetterUI.Patches;
+namespace BetterUI.ModMenu.Patches;
 
 // The purpose of this patch is to add support for custom solar system icons in the Mods menu.
 // The base game has no icon field, so we use CustomSolarSystemSettings.
@@ -38,9 +38,8 @@ public static class Patches {
                 saveName = solarSystem
             };
 
-            CustomSolarSystemSettings solarSystemSettings = null;
             if (file.Exists() &&
-                JsonWrapper.TryLoadJson(file, out solarSystemSettings) &&
+                JsonWrapper.TryLoadJson(file, out CustomSolarSystemSettings solarSystemSettings) &&
                 solarSystemSettings != null)
             {
                 data.author = string.IsNullOrWhiteSpace(solarSystemSettings.authorName)

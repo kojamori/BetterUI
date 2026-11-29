@@ -1,10 +1,9 @@
 using System;
 using System.Collections.Generic;
-using BetterUI.Patches;
-using BetterUI.UI;
+using BetterUI.MenuWallpaper;
+using BetterUI.ModMenu;
 using HarmonyLib;
 using JetBrains.Annotations;
-using MenuWallpaper;
 using ModLoader;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -23,11 +22,12 @@ public class Main : Mod
     public override string DisplayName => "Better UI";
     public override string Author => "kojamori & Luna Tomato";
     public override string MinimumGameVersionNecessary => "1.6.00.16";
-    public override string ModVersion => "1.3.1";
+    public override string ModVersion => "1.4.0";
     public override string Description => "A mod that improves the in game user interface (UI).";
     public override Dictionary<string, string> Dependencies => new()
     {
-        { "UITools", "v1.1.5" }
+        { "UITools", "v1.1.5" },
+        { "BetterKeybinds", "v3.0.0"}
     };
     public override string IconLink => "https://raw.githubusercontent.com/kojamori/BetterUI/refs/heads/main/assets/logo.png";
     public override Action LoadKeybindings => null;

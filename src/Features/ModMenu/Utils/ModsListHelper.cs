@@ -8,7 +8,7 @@ using SFS.Parts;
 using SFS.WorldBase;
 using Object = UnityEngine.Object;
 
-namespace BetterUI.Utils;
+namespace BetterUI.ModMenu.Utils;
 
 public static class ModsListHelper
 {

@@ -6,9 +6,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using static BetterUI.Settings.Settings;
 
-namespace BetterUI.UI;
+namespace BetterUI.ModMenu;
 
-public static class BetterModMenu
+public static class FilterBar
 {
     #region References and State
 
@@ -35,17 +35,14 @@ public static class BetterModMenu
         _uiInjected = true;
 
         _menuRect = menu.menuHolder.Rect();
+        _menuRect.sizeDelta += new Vector2(0, MenuHeightIncrease);
 
         _modsMenuScrollElement = menu.elementsHolder.GetComponent<ScrollElement>();
         
         var filterBar = new GameObject("BetterUI_ModMenu_FilterBar", typeof(RectTransform));
         filterBar.transform.SetParent(menu.menuHolder.transform, false);
-        
         filterBar.Rect().anchoredPosition = new Vector2(0, (int)(_menuRect.sizeDelta.y/2) - MenuHeightIncrease/2);
-        
         filterBar.Rect().sizeDelta = new Vector2(menu.menuHolder.Rect().sizeDelta.x - 50, MenuHeightIncrease);
-        
-        _menuRect.sizeDelta += new Vector2(0, MenuHeightIncrease);
         
         menu.menuHolder.gameObject.transform.Find("Scroll Window").Rect().anchoredPosition -= new Vector2(0, MenuHeightIncrease);
         menu.menuHolder.gameObject.transform.Find("Scroll Window").Rect().sizeDelta -= new Vector2(0, MenuHeightIncrease);

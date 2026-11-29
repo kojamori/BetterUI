@@ -1,12 +1,11 @@
-﻿// Portions of this file include code contributed by Luna Tomato
-// Copyright (c) 2026 Luna Tomato
-// Licensed under the MIT License
+﻿// SPDX-FileCopyrightText: 2026 Luna Tomato
+// SPDX-License-Identifier: MIT
 
 using HarmonyLib;
 using JetBrains.Annotations;
-using MenuWallpaper;
 
-namespace BetterUI.Patches;
+// ReSharper disable once CheckNamespace
+namespace BetterUI.MenuWallpaper.Patches;
 
 [HarmonyPatch(typeof(SFS.UI.HomeManager), "Start")]
 public static class HomeManagerStartPatch

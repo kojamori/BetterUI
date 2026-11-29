@@ -7,7 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace MenuWallpaper;
+namespace BetterUI.MenuWallpaper.Utils;
 
 internal sealed class GifFrameInfo
 {

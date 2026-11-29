@@ -7,7 +7,7 @@ using System;
 using System.Runtime.InteropServices;
 using UnityEngine;
 
-namespace MenuWallpaper;
+namespace BetterUI.MenuWallpaper.Utils;
 
 internal static class NativeFileDialog
 {

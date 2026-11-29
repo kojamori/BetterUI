@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace BetterUI.Utils;
+namespace BetterUI.ModMenu.Utils;
 
 public static class DictionaryExtensions
 {

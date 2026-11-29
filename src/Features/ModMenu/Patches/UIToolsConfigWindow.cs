@@ -7,6 +7,9 @@ using UnityEngine.UI;
 
 namespace BetterUI.Patches;
 
+
+// This patch adds scrolling to the mod settings menu side navigation bar provided by UI Tools.
+
 [HarmonyPatch]
 public static class ConfigurationWindowEnablePatch
 {
